@@ -21,7 +21,7 @@ export interface NavSection {
   standalone: true,
   imports: [RouterLink, RouterLinkActive, IconComponent],
   template: `
-    <aside class="sidebar" [class.collapsed]="collapsed">
+    <aside class="sidebar" [class.collapsed]="collapsed && !mobileOpen" [class.mobile-open]="mobileOpen" (click)="onSidebarClick($event)">
       <!-- Header de la barra lateral -->
       <div class="sidebar-header" (click)="toggleCollapse()">
         <div class="brand-box">
@@ -141,6 +141,23 @@ export interface NavSection {
 
     .sidebar.collapsed {
       width: 78px;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 260px;
+        z-index: 200;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
     }
 
     /* ── HEADER ── */
@@ -416,6 +433,8 @@ export interface NavSection {
 export class SidebarComponent {
   @Input() collapsed = false;
   @Output() collapsedChange = new EventEmitter<boolean>();
+  @Input() mobileOpen = false;
+  @Output() mobileOpenChange = new EventEmitter<boolean>();
 
   sections: NavSection[] = [
     {
@@ -479,5 +498,14 @@ export class SidebarComponent {
 
   toggleSection(section: NavSection): void {
     section.collapsed = !section.collapsed;
+  }
+
+  onSidebarClick(event: Event): void {
+    if (!this.mobileOpen) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('a')) {
+      this.mobileOpen = false;
+      this.mobileOpenChange.emit(false);
+    }
   }
 }

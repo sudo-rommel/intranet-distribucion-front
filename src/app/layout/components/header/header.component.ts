@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, EventEmitter, Output, computed, inject } from '@angular/core';
 import { AuthService } from '../../../core/services/auth.service';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 
@@ -10,6 +10,19 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
     <header class="topbar">
       <!-- Lado Izquierdo: Contexto del Sistema -->
       <div class="topbar-left">
+        <button
+          type="button"
+          class="hamburger-btn"
+          (click)="menuToggle.emit()"
+          aria-label="Abrir menú"
+          title="Menú"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
         <div class="system-badge">
           <span class="live-dot"></span>
           <span class="system-title">EnRuta | Plataforma de Distribución</span>
@@ -213,10 +226,27 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
       transform: translateY(-1px);
     }
 
+    .hamburger-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     @media (max-width: 768px) {
       .topbar {
         margin: 10px 12px 0 12px;
-        padding: 0 14px;
+        padding: 0 12px;
+      }
+      .hamburger-btn {
+        display: inline-flex;
       }
       .system-title, .logout-text, .user-meta {
         display: none;
@@ -225,6 +255,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
   `]
 })
 export class HeaderComponent {
+  @Output() menuToggle = new EventEmitter<void>();
   private authService = inject(AuthService);
   currentUser = this.authService.currentUser;
 
