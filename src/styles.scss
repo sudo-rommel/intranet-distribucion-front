@@ -57,6 +57,18 @@
   padding: 0;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .content-card {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
 /* =========================================================
    SCROLLBARS MODERNOS PRO
    ========================================================= */
